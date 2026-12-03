@@ -21,7 +21,10 @@ const events = [
 // Partial return random string function
 
 function returnRandomStoryString() {
-  // It was 94 Fahrenheit outside, so :insertx: went for a walk. When they got to :inserty:, they stared in horror for a few moments, then :insertz:. Bob saw the whole thing, but was not surprised — :insertx: weighs 300 pounds, and it was a hot day.
+  let storyText = "It was 94 Fahrenheit outside, so :insertx: went for a walk. When they got to :inserty:, they stared in horror for a few moments, then :insertz:. Bob saw the whole thing, but was not surprised — :insertx: weighs 300 pounds, and it was a hot day.";
+  storyText = storyText.replaceAll(":insertx:", randomValueFromArray(characters));
+  storyText = storyText.replace(":inserty:", randomValueFromArray(places));
+  storyText = storyText.replace(":insertz:", randomValueFromArray(events));
 
   return storyText;
 }
@@ -36,17 +39,18 @@ function generateStory() {
 
   if (customName.value !== "") {
     const name = customName.value;
-    newStory = newStory.replace("Bob", name);
+    newStory = newStory.replaceAll("Bob", name);
   }
 
   if (document.getElementById("uk").checked) {
-    const weight = Math.round(300);
-    const temperature = Math.round(94);
+    const weight = Math.round(300 / 14) + " stone";
+    const temperature = Math.round((94 - 32) * 5 / 9) + " centigrade";
+
     newStory = newStory.replace("300 pounds", weight);
     newStory = newStory.replace("94 Fahrenheit", temperature);
   }
 
 
-  story.textContent = "";
+  story.textContent = newStory;
   story.style.visibility = "visible";
 }
