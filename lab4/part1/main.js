@@ -16,6 +16,7 @@ const events = [
   "melted into a puddle on the sidewalk",
   "turned into a slug and slithered away",
 ];
+
 // Partial return random string function
 
 function returnRandomStoryString() {
@@ -29,16 +30,21 @@ function returnRandomStoryString() {
 generateBtn.addEventListener("click", generateStory);
 
 function generateStory() {
+  let newStory = returnRandomStoryString();
+
   if (customName.value !== "") {
     const name = customName.value;
+    newStory = newStory.replace("Bob", name);
   }
 
   if (document.getElementById("uk").checked) {
     const weight = Math.round(300);
     const temperature = Math.round(94);
+    newStory = newStory.replace("300 pounds", weight);
+    newStory = newStory.replace("94 Fahrenheit", temperature);
   }
 
-  // TODO: replace "" with the correct expression
+
   story.textContent = "";
   story.style.visibility = "visible";
 }
