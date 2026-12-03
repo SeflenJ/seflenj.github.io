@@ -17,6 +17,7 @@ const events = [
   "turned into a slug and slithered away",
 ];
 
+
 // Partial return random string function
 
 function returnRandomStoryString() {
@@ -24,6 +25,7 @@ function returnRandomStoryString() {
 
   return storyText;
 }
+
 
 // Event listener and partial generate function definition
 
