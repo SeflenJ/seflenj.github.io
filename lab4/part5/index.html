@@ -13,12 +13,12 @@ Date: 9 December 2026
 Assignment 4: Part 5 - Structuring a feedback form
 --> 
 
-  </head>
+</head>
 
   <body>
    <h1> We want your feedback</h>
 
-  <p>
+  <header class="page-header">
     We're very excited that you visited the 
     <a href="#">little house in the woods</a>,
     and we want to hear what you thought of it! Please fill in the below
@@ -26,7 +26,7 @@ Assignment 4: Part 5 - Structuring a feedback form
     if you do, we'll enter you into a 
     <a href="#">prize draw</a> 
     where you'll have a chance to win prizes.
-  </p>
+  </header>
     
   <img
       src="https://mdn.github.io/shared-assets/images/examples/learn/woodland-strip.jpg"
@@ -105,41 +105,59 @@ Assignment 4: Part 5 - Structuring a feedback form
           </div>
         </fieldset>
       </section>
-
     
+      <section class="form-section">
+        <h2>About your hosts</h2>
 
-    About your hosts
+        <div class="separator">
+          <label for="favorite-bear">Who's your favorite bear?</label>
+          <select id="favorite-bear" name="favorite-bear">
+            <option value="papa">Papa bear</option>
+            <option value="mama">Mama bear</option>
+            <option value="junior">Junior</option>
+            <option value="dozer">Dozer</option>
+         </select>
+        </div>
 
-    Who's your favorite bear?
-    Papa bear
-    Mama bear
-    Junior
-    Dozer
+        <div class="separator">
+          <label for="greeting">Which greeting did you prefer?
+          <select id="greeting" name="greeting">
+            <option value="wave">Wave</option>
+            <option value="friendly">Friendly greeting</option>
+            <option value="growl">Growl</option>
+            <option value="claw">Claw marks in the door</option>
+          </select>
+        </div>
+      </section>
 
-    Which greeting did you prefer?
-    Wave
-    Friendly greeting
-    Growl
-    Claw marks in the door
+      <section class="form-section">
+        <h2>Any other feedback?</h2>
 
-    --
+        <label for="comments">Give us your comments</label>
+        <br />
+        <textarea id="comments" name="comments"></textarea>
+      </section>
 
-    Any other feedback?
+      <section class="form-section">
+        <h2>Your details</h2>
 
-    Give us your comments
+        <div class="separator">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" />
+        </div>
 
-    --
+        <div class="separator">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" />
+        </div>
 
-    Your details
+        <div class="separator">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" />
+        </div>
+      </section>
 
-    Name
-    Email
-    Phone
-
-    --
-
-    Submit
-
-    --
+      <button type="submit">Submit</button>
+    </form>
   </body>
 </html>
